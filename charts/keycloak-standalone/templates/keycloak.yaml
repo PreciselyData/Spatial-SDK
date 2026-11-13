@@ -17,8 +17,7 @@ spec:
     spec:
       containers:
         - name: keycloak
-          # Note: 24.0.1 has issues in dev mode that admin-console cannot login in modern browsers:
-          image: "quay.io/keycloak/keycloak:23.0.7"
+          image: "quay.io/keycloak/keycloak:26.8.2"
           imagePullPolicy: Always
           command: ["/opt/keycloak/bin/kc.sh", "start-dev"]
           env:
@@ -26,8 +25,15 @@ spec:
               value: {{ .Values.adminUser | quote }}
             - name: KEYCLOAK_ADMIN_PASSWORD
               value: {{ .Values.adminPassword | quote }}
+            {{- if .Values.hostname }}
             - name: KC_HOSTNAME
               value: {{ .Values.hostname | quote }}
+            {{- else }}
+            - name: KC_HOSTNAME_STRICT
+              value: "false"
+            - name: KC_PROXY_HEADERS
+              value: xforwarded
+            {{ end }}
             - name: KC_HTTP_RELATIVE_PATH
               value: "/auth"
           ports:

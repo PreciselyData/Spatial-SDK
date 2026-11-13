@@ -31,10 +31,16 @@ spec:
               name: tcp
               protocol: TCP
           volumeMounts:
+            {{- if .Values.persistent.pvc }}
+            - name: mongodb
+              mountPath: /data
+              subPath: mongodb
+            {{ else }}
             - name: mongo-data
               mountPath: /data/db
             - name: mongo-config
               mountPath: /data/configdb
+            {{ end }}
           resources:
             requests:
               cpu: {{ .Values.resources.requestCPU }}
@@ -70,8 +76,14 @@ spec:
               exec:
                 command: ["/bin/sh","-c","sleep 15"]
       volumes:
+        {{- if .Values.persistent.pvc }}
+        - name: mongodb
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistent.pvc }}
+        {{ else }}
         - name: mongo-data
           emptyDir: {}
         - name: mongo-config
           emptyDir: {}
+        {{- end }}
       terminationGracePeriodSeconds: 60
