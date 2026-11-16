@@ -33,6 +33,10 @@ spec:
               value: "false"
             - name: KC_PROXY_HEADERS
               value: xforwarded
+            - name: KC_HTTP_ENABLED
+              value: "true"
+            - name: KC_HOSTNAME_STRICT_HTTPS
+              value: "false"
             {{ end }}
             - name: KC_HTTP_RELATIVE_PATH
               value: "/auth"
@@ -40,6 +44,11 @@ spec:
             - containerPort: 8080
               name: tcp
               protocol: TCP
+          {{- if .Values.persistent.pvc }}
+          volumeMounts:
+            - name: keycloak-data
+              mountPath: /opt/keycloak/data
+          {{ end }}
           resources:
             requests:
               cpu: 500m
@@ -47,6 +56,14 @@ spec:
             limits:
               cpu: 2
               memory: 1Gi
+      {{- if .Values.persistent.pvc }}
+      volumes:
+        - name: keycloak-data
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistent.pvc }}
+      securityContext:
+        fsGroup: 1000
+      {{ end }}
               
 ---
 apiVersion: v1
