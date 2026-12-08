@@ -68,9 +68,6 @@ security:
     requiredAuthority: ""
     usernameAttribute: "preferred_username"
     userroleAttribute: "role"
-  upload:
-    clientId: ""
-    clientSecret: ""
 
 # Service URLs
 precisely:
