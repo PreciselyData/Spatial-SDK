@@ -612,9 +612,8 @@ Keycloak Admin console is used to manage users in realm and roles in spatial cli
 
 also see Keycloak document about the [Management Console](https://www.keycloak.org/docs/latest/server_admin/)
 
-In your newly created realm, update and copy both client secrets:
+In your newly created realm, update and copy the client secret:
 1. Go to **Clients** > **spatial** > **Credentials**, then **Regenerate** and copy the Client Secret. Use this value for `oauth2.client-secret` in the next section.
-2. Go to **Clients** > **spatial-data-load** > **Credentials**, then **Regenerate** and copy the Client Secret. Use this value for `upload.client-secret` in the next section.
 
 ### Update service config to use your realm in the keycloak
 
@@ -630,7 +629,6 @@ oauth2.enabled: "true"
 oauth2.issuer-uri: "http://<ingress external ip>/auth/realms/<your realm name>"
 oauth2.client-id: "spatial"
 oauth2.client-secret: "<get client secret from Keycloak>"
-upload.client-secret: "<get client secret from Keycloak>"
 spring.security.oauth2.resourceserver.jwt.issuer-uri: "<http://<ingress external ip>/auth/realms/<your realm name>"
 ...
 ```
