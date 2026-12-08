@@ -20,8 +20,6 @@ data:
   {{- if .Values.precisely.connection.path }}
   precisely.connection.path: {{ .Values.precisely.connection.path | quote }}
   {{- end }}
-  upload.client-id: {{ .Values.security.upload.clientId | quote }}
-  upload.client-secret: {{ .Values.security.upload.clientSecret | default "openid" | quote }}
   ################################################################################
   # Service URLs
   ################################################################################

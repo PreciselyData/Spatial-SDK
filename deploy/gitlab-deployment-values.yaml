@@ -52,9 +52,6 @@ security:
     issuerUri: ""
     clientId: "spatial"
     clientSecret: ""
-  upload:
-    clientId: "spatial-data-load"
-    clientSecret: ""
     
 # JVM options
 jvm:

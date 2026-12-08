@@ -34,15 +34,14 @@ Compose image names are `resource-service`, `feature-service`, `tiling-service`,
 
 ## Step 2: Prepare Credentials
 
-Before the first start, replace the three placeholders in `../deploy/realm-spatial.json` with strong, unique values:
+Before the first start, replace the two placeholders in `../deploy/realm-spatial.json` with strong, unique values:
 
 | Placeholder | Use |
 | --- | --- |
 | `REPLACE_WITH_SPATIAL_CLIENT_SECRET` | Secret for the `spatial` client. |
-| `REPLACE_WITH_SPATIAL_DATA_LOAD_CLIENT_SECRET` | Secret for the `spatial-data-load` client. |
 | `REPLACE_WITH_SPATIAL_ADMIN_PASSWORD` | Password for the realm's `admin` user. |
 
-Copy the two client-secret values exactly into the matching entries in `service-common.env`. The realm admin password is separate from the Keycloak bootstrap account, which is currently configured as `admin` / `admin` in `docker-compose.yml`. These are local-development credentials; do not use them in shared or production environments.
+Copy the client-secret value exactly into the matching entry in `service-common.env`. The realm admin password is separate from the Keycloak bootstrap account, which is currently configured as `admin` / `admin` in `docker-compose.yml`. These are local-development credentials; do not use them in shared or production environments.
 
 The realm admin password is not temporary. After importing the realm, the configured password remains active. If Keycloak has already imported the realm, editing the JSON file alone does not change existing credentials. Update them in the Keycloak Admin Console, or recreate the Keycloak container to reimport the realm. Recreating it resets local Keycloak state; MongoDB data is stored separately in named volumes.
 
