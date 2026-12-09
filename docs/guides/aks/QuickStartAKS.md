@@ -641,11 +641,10 @@ Once all pods are ready, sign in to Precisely Spatial with the `admin` password 
 
 Verify that you can preview a map. See the user guide for details on permissions and other security topics.
 
-### IDP Federation
+### LDAP and IdP Federation
+Keycloak Federation allows you to authenticate users from your own IdP (such as LDAP) and map user roles to spatial client roles for authorization. Referring to Keycloak documents for the details.
 
-Keycloak Federation allows you to authenticate users from your own IDP (such as LDAP) and map user roles to spatial client roles for authorization. Referring to Keycloak documents for the details.
-
-also see [IDP integration](../../guides/IDP-integration.md)
+also see [IDP integration](../../guides/ldap-idp-integration.md)
 
 <!-- ## Step 8: Use Spatial Utilities
 There are various utilities for:
