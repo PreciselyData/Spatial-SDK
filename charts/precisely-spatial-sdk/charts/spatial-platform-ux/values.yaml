@@ -27,8 +27,8 @@ ingress:
   proxyReadTimeout: "300"
   proxySendTimeout: "120"
 
-# Bing Maps public key used by the UX for map rendering
-bingMapsPublicKey: "AhW2B-pxbzo88zBHsBowhgmi0-B7Qi1TRcDmCvP7IfgjbbqoOL53CQhRMJdlcI2K"
+# Comma-separated public frontend origins. Empty derives the HTTPS origin from ingress.host.
+trustedOrigins: ""
 
 # Additional environment variables (Platform URLs sourced from spatial-config ConfigMap)
 env: {
@@ -38,5 +38,6 @@ env: {
   NODE_ENV: "production",
   NEXT_TELEMETRY_DISABLED: "1",
   DIS_IAM_URL: https://iam.onboarding.cloud.precisely.com,
-  DIS_BFF_URL: https://bff.onboarding.cloud.precisely.com
+  DIS_BFF_URL: https://bff.onboarding.cloud.precisely.com,
+  OPENSSL_CONF: "/dev/null"
 }

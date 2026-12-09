@@ -635,31 +635,6 @@ spring.security.oauth2.resourceserver.jwt.issuer-uri: "<http://<ingress external
 
 > **Note:** `oauth2.required-authority` restricts access to users with at least the `user` client role by default. You can set it to another Spatial client role, or leave it empty (`""`) to disable the restriction.
 
-After saving the ConfigMap, follow these steps in a Bash-compatible terminal (Bash, Git Bash, or WSL). Keep the same terminal open for steps 1 and 2.
-
-**1. Generate a session secret**
-
-`session.secret` is a server-only secret for encrypting and authenticating session cookies. Use a random value of at least 32 characters (or a JSON keyring for rotation); all frontend replicas must share the same value. This command generates a 44-character Base64 value.
-
-```shell
-SESSION_SECRET=$(openssl rand -base64 32)
-```
-
-**2. Create the Kubernetes secret**
-
-```shell
-kubectl create secret generic platform-secrets \
-  -n spatial-sdk \
-  --from-literal="session.secret=${SESSION_SECRET}"
-```
-
-**3. Restart the deployments and wait for the pods to become ready**
-
-```shell
-kubectl rollout restart deployment -n spatial-sdk
-kubectl get pods -n spatial-sdk --watch
-```
-
 Once all pods are ready, sign in to Precisely Spatial with the `admin` password configured in Keycloak:
 
 `https://<your external ip>/spatial`

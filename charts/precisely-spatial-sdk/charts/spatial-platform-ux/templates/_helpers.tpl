@@ -54,6 +54,13 @@ Falls back to chart-local registry.url when global is not provided.
 {{- end -}}
 
 {{/*
+Generate a session secret for the frontend.
+*/}}
+{{- define "spatial-platform-ux.sessionSecret" -}}
+{{- randAlphaNum 32 -}}
+{{- end -}}
+
+{{/*
 Resolve the image tag.
 Inherits global.registry.tag when deployed via the umbrella chart for unified
 versioning across all services, falls back to the chart-local registry.tag.
@@ -67,23 +74,19 @@ versioning across all services, falls back to the chart-local registry.tag.
 {{- end -}}
 
 {{/*
-Resolve a component's pipeline image name (without the registry URL prefix).
-If the tag is not "latest" and the last path segment of the global registry URL
-is "spatial-web-framework" or "spatial-analytics", the image is published under
-a "dev" sub-path: {imageName}/dev:{tag}.
-Otherwise, the normal image reference is used: {imageName}:{tag}.
-Usage: {{ include "platform.pipelineImageName" (dict "root" . "imageName" "resource-service") }}
+Resolve trusted frontend origins from an explicit value or the ingress host.
 */}}
-{{- define "platform.pipelineImageName" -}}
-{{- $root := .root -}}
-{{- $imageName := .imageName -}}
-{{- $url := $root.Values.global.registry.url -}}
-{{- $tag := $root.Values.global.registry.tag -}}
-{{- $parts := $url | splitList "/" -}}
-{{- $last := last $parts -}}
-{{- if and (ne $tag "latest") (or (eq $last "spatial-web-framework") (eq $last "spatial-analytics")) -}}
-{{- printf "%s/dev:%s" $imageName $tag -}}
-{{- else -}}
-{{- printf "%s:%s" $imageName $tag -}}
+{{- define "spatial-platform-ux.trustedOrigins" -}}
+{{- $trustedOrigins := .Values.trustedOrigins -}}
+{{- if not $trustedOrigins -}}
+{{- $trustedHost := .Values.ingress.host -}}
+{{- if .Values.global -}}
+{{- $trustedHost = .Values.global.ingress.host -}}
 {{- end -}}
-{{- end }}
+{{- if $trustedHost -}}
+{{- printf "https://%s" $trustedHost -}}
+{{- end -}}
+{{- else -}}
+{{- $trustedOrigins -}}
+{{- end -}}
+{{- end -}}

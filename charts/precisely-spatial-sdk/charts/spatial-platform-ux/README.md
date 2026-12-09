@@ -37,6 +37,7 @@ All configuration is exposed via `values.yaml`. Key parameters:
 | `requestMemory` | Memory request | `256Mi` |
 | `limitMemory` | Memory limit | `512Mi` |
 | `ingress.host` | Ingress hostname | `""` |
+| `trustedOrigins` | Comma-separated public frontend origins; empty derives HTTPS from `global.ingress.host` or `ingress.host` | `""` |
 | `env.PLATFORM_TILING_URL` | Tiling service URL | `http://tiling-service:8080` |
 | `env.PLATFORM_MAPPING_URL` | Mapping service URL | `http://mapping-service:8080` |
 | `env.PLATFORM_FEATURE_URL` | Feature service URL | `http://feature-service:8080` |
@@ -47,6 +48,14 @@ All configuration is exposed via `values.yaml`. Key parameters:
 The chart loads environment variables from the `spatial-config` ConfigMap and Secret
 (same as feature-service, mapping-service, etc.). Any values in those resources are
 automatically available to the frontend container.
+
+### Session Secret
+
+The chart generates a random 32-character `SESSION_SECRET` on every render and
+places it directly in the Deployment. A new render changes the secret and can
+invalidate existing sessions and trigger a rollout. GitOps tools that repeatedly
+render the chart may therefore report persistent differences. The rendered
+Deployment and Helm release data contain the secret; restrict access to them.
 
 ### Global Overrides (Umbrella Chart)
 
