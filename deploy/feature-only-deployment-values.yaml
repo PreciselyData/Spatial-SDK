@@ -34,21 +34,19 @@ deployment:
     enabled: false
   tiling:
     enabled: false
-  upload-samples:
-    enabled: false
-  upload-testdata:
-    enabled: false
   resource:
-    enabled: false
-  private-sdk-mcp:
-    enabled: false
-  composite:
     enabled: false
   data:
     enabled: false
-  spatial-platform-ux:
+  composite:
     enabled: false
- 
+  platform:
+    enabled: false
+  mcp:
+    enabled: false
+  upload-samples:
+    enabled: false
+    
 # Individual service overrides
 feature-service:
   requestCPU: "1"
