@@ -19,9 +19,7 @@ spec:
       containers:
         - name: spatial-platform-ux
           {{- $tag := include "spatial-platform-ux.imageTag" . }}
-          {{- if .Values.global }}
-          image: "{{ include "spatial-platform-ux.registryUrl" . }}/{{ include "platform.pipelineImageName" (dict "root" . "imageName" "spatial-platform-ux-frontend") }}"
-          {{- else if eq $tag "latest" }}
+          {{- if eq $tag "latest" }}
           image: "{{ include "spatial-platform-ux.registryUrl" . }}/spatial-platform-ux-frontend:{{ $tag }}"
           {{- else }}
           image: "{{ include "spatial-platform-ux.registryUrl" . }}/spatial-platform-ux-frontend/dev:{{ $tag }}"
@@ -65,12 +63,16 @@ spec:
                   name: spatial-config
                   key: data.url
                   optional: true
+            - name: SESSION_SECRET
+              value: {{ include "spatial-platform-ux.sessionSecret" . | quote }}
             {{- range $key, $value := .Values.env }}
             - name: {{ $key }}
               value: {{ $value | quote }}
             {{- end }}
+            - name: TRUSTED_ORIGINS
+              value: {{ include "spatial-platform-ux.trustedOrigins" . | quote }}
             - name: BING_MAPS_PUBLIC_KEY
-              value: {{ .Values.bingMapsPublicKey | quote }}
+              value: "AhW2B-pxbzo88zBHsBowhgmi0-B7Qi1TRcDmCvP7IfgjbbqoOL53CQhRMJdlcI2K"
           ports:
             - containerPort: 3000
               name: http
