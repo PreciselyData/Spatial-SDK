@@ -18,7 +18,7 @@ The database should be prepared in advance. It should be as close to the service
 Helm chart deployment, set `repositoryFactory` to `JpaRepositoryFactory`. You can have credentials be part of the url, or add credentials separately.
 
 ```
-helm install ..... --set "property.repositoryFactory=com.precisely.swp.repository.jpa.JpaRepositoryFactory" --set "repository.jdbc.url=<jdbc connection string>" --set "repository.jdbc.username=<username>" --set "repository.jdbc.password=<password>"
+helm install ..... --set "property.repositoryFactory=com.precisely.swp.repository.jpa.JpaRepositoryFactory" --set "property.asyncTransport=jpa" --set "repository.jdbc.url=<jdbc connection string>" --set "repository.jdbc.username=<username>" --set "repository.jdbc.password=<password>"
 ```
 
 For some older version of SQL Server databases, you may also need to specify the database platform explicitly to avoid services failing to start.
