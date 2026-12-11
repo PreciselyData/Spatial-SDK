@@ -38,7 +38,7 @@
           }
         }
       ],
-      "defaultClientScopes": ["web-origins", "acr", "kc-admin-api", "profile", "roles", "email", "uma_protection"],
+      "defaultClientScopes": ["web-origins", "acr", "kc-admin-api", "basic", "profile", "roles", "email", "uma_protection"],
       "optionalClientScopes": ["address", "phone", "offline_access", "microprofile-jwt"]
     }
   ],
