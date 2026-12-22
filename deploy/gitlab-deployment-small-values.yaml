@@ -44,6 +44,8 @@ deployment:
     enabled: true
   upload-samples:
     enabled: true
+  license-metering:
+    enabled: true
     
 # Security   
 security:
@@ -64,6 +66,7 @@ jvm:
     composite: ""
     platform: ""
     mcp: ""
+    licensemetering: ""
 
 # Properties
 property:    
@@ -153,6 +156,22 @@ data-service:
   maxReplicaCount: 2
   hpaEnabled: true
   hpaCpuAverageUtilization: 80
+
+# Used when deployment.license-metering.enabled is true (the default)
+license-metering-service:
+  requestCPU: "100m"
+  requestMemory: "1Gi"
+  limitCPU: "2"
+  limitMemory: "2Gi"
+  initReplicaCount: 1
+  maxReplicaCount: 2
+  hpaEnabled: true
+  hpaCpuAverageUtilization: 80
+  usage:
+    snapshot:
+      startTime: "06:00"
+    store:
+      type: "mongodb"
 
 # END
 

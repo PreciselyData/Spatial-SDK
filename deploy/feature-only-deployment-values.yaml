@@ -46,6 +46,8 @@ deployment:
     enabled: false
   upload-samples:
     enabled: false
+  license-metering:
+    enabled: false
     
 # Individual service overrides
 feature-service:

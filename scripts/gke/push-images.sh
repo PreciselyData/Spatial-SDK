@@ -104,7 +104,7 @@ if [ ! -d "$images_dir" ]; then
   exit 1
 fi
 
-images_map="mapping-service:mapping-service feature-service:feature-service tiling-service:tiling-service resource-service:resource-service spatial-platform-ux-frontend:spatial-platform-ux-frontend composite-service:composite-service data-service:data-service private-sdk-mcp:private-sdk-mcp samples-data:samples-data"
+images_map="mapping-service:mapping-service feature-service:feature-service tiling-service:tiling-service resource-service:resource-service spatial-platform-ux-frontend:spatial-platform-ux-frontend composite-service:composite-service data-service:data-service private-sdk-mcp:private-sdk-mcp samples-data:samples-data license-metering-service:license-metering-service"
 selected_images="$images_map"
 
 if [ -n "$image_name" ]; then
@@ -136,6 +136,10 @@ for pair in $selected_images; do
   image_repo="${pair##*:}"
   tar_path="$images_dir/$tar_name.tar"
   if [ ! -f "$tar_path" ]; then
+    if [ "$tar_name" = "license-metering-service" ] && [ -z "$image_name" ]; then
+      echo "Skipping optional image $tar_name: $tar_path not found (set deployment.license-metering.enabled=false if you do not deploy it)"
+      continue
+    fi
     echo "Image tar file not found: $tar_path"
     exit 1
   fi

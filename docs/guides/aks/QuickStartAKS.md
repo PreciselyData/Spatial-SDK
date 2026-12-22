@@ -198,7 +198,7 @@ List images in the registry:
 
 ``az acr repository list --name <azure_container_registry> --output table``
 
-There are nine docker images which will be pushed to container registry:
+There are ten docker images which will be pushed to container registry:
 1. feature-service
 2. mapping-service
 3. tiling-service
@@ -208,6 +208,7 @@ There are nine docker images which will be pushed to container registry:
 7. composite-service
 8. data-service
 9. private-sdk-mcp
+10. license-metering-service (optional: if its tar file is not in the directory, the bulk push skips it; install with `--set deployment.license-metering.enabled=false` in that case)
 
 ---
 
@@ -325,6 +326,7 @@ helm install spatial-sdk ~/Spatial-SDK/charts/precisely-spatial-sdk \
  --set "global.registry.url=[acr].azurecr.io" \
  --set "global.registry.tag=latest" \ 
  --set "global.registry.secrets=regcred" \  
+ --set "license-metering-service.usage.snapshot.startTime=06:00" \
  --namespace spatial-sdk   
 ```
 
@@ -346,6 +348,10 @@ This should install Precisely Spatial SDK and set up a sample dataset that can b
 | ``global.registry.secrets`` | The name of the secret holding Azure Container Registry (ACR)  credential information. |
 
 For more information on helm values, follow [this link](../../../charts/Spatial-SDK/README.md#helm-values).
+
+#### License metering service
+
+The chart also installs `license-metering-service`, which records the daily usage of your datasets. The usage data is refreshed once a day at `license-metering-service.usage.snapshot.startTime` (`HH:mm`, UTC, default `06:00`, as in the install command above); see [Usage data refresh schedule](../../../charts/precisely-spatial-sdk/charts/license-metering-service/README.md#usage-data-refresh-schedule). To skip the service, add `--set deployment.license-metering.enabled=false`.
 
 > NOTE: In case Helm chart deployment is not possible, check [here](../../guides/helm-template.md) for Kubernetes manifest deployment. 
 
