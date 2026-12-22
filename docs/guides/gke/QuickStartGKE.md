@@ -152,7 +152,7 @@ gcloud artifacts repositories describe spatial-repo --location=<your region>
 
 ### Load images to artifact registry
 
-Due to the disk space limitation on cloudshell, you need to unzip the image file you downloaded on your local machine and upload the nine tar files to cloudshell. In cloudshell, click on the Upload menu to upload the image tar files.
+Due to the disk space limitation on cloudshell, you need to unzip the image file you downloaded on your local machine and upload the tar files (nine, plus `license-metering-service.tar`, which is optional) to cloudshell. In cloudshell, click on the Upload menu to upload the image tar files.
 
 Run the shell scripts to load images to artifact registry,
 
@@ -270,7 +270,8 @@ There are two deployment files to choose from that require different amount of r
 ```shell
 helm install spatial-sdk ~/Spatial-SDK/charts/precisely-spatial-sdk \
      -f ~/Spatial-SDK/deploy/gitlab-deployment-small-values.yaml \
-     --set global.registry.url=<your registry url>
+     --set global.registry.url=<your registry url> \
+     --set license-metering-service.usage.snapshot.startTime=06:00
 ```
 
 Wait until all services are ready. It may take 5 to 8 minutes to get ready for the first time. 
@@ -278,6 +279,8 @@ Wait until all services are ready. It may take 5 to 8 minutes to get ready for t
 ```shell
 kubectl get pod -n spatial-sdk
 ```
+
+> NOTE: The chart also installs `license-metering-service`, which records the daily usage of your datasets. The usage data is refreshed once a day at `license-metering-service.usage.snapshot.startTime` (`HH:mm`, UTC, default `06:00`, as in the install command above); see [Usage data refresh schedule](../../../charts/precisely-spatial-sdk/charts/license-metering-service/README.md#usage-data-refresh-schedule). To skip the service, add `--set deployment.license-metering.enabled=false`.
 
 You can also deploy services with hpa enabled, here is an example (check [gitlab-deployment-values.yaml](../../../deploy/gitlab-deployment-values.yaml) for more details),
 

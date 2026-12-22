@@ -37,6 +37,10 @@ dependencies:
   name: upload-samples
   repository: file://../upload-samples
   version: 2.0.0
+- condition: deployment.license-metering.enabled
+  name: license-metering-service
+  repository: file://../license-metering-service
+  version: 2.0.0
 description: A Helm chart for deploying Spatial SDK.
 name: spatial-sdk
 type: application

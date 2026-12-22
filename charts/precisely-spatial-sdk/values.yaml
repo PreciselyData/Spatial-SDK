@@ -55,6 +55,8 @@ deployment:
     enabled: true
   upload-samples:
     enabled: true
+  license-metering:
+    enabled: true
 
 # Service configuration
 security:
@@ -75,6 +77,7 @@ precisely:
     path: ""
 
 url:
+  license-metering: "http://license-metering-service:8080"
   feature: "http://feature-service:8080"
   mapping: "http://mapping-service:8080"
   tiling: "http://tiling-service:8080"
@@ -94,6 +97,7 @@ jvm:
     composite: ""
     platform: ""
     mcp: ""
+    licensemetering: ""
 
 #Common Service Configuration Properties
 property:

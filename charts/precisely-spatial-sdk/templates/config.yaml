@@ -10,7 +10,12 @@ data:
   oauth2.issuer-uri: {{ .Values.security.oauth2.issuerUri | quote }}
   oauth2.client-id: {{ .Values.security.oauth2.clientId | quote }}
   oauth2.client-secret: {{ .Values.security.oauth2.clientSecret | default "openid" | quote }}
+  {{- $licenseMetering := index .Values.deployment "license-metering" }}
+  {{- if and $licenseMetering $licenseMetering.enabled (not (contains "/usage/**" (toString .Values.security.oauth2.unsecuredPaths))) }}
+  oauth2.unsecured-paths: {{ join "," (compact (list (toString .Values.security.oauth2.unsecuredPaths | trim) "/usage/**")) | quote }}
+  {{- else }}
   oauth2.unsecured-paths: {{ .Values.security.oauth2.unsecuredPaths | quote }}
+  {{- end }}
   {{- if .Values.security.oauth2.requiredAuthority }}
   oauth2.required-authority: {{ .Values.security.oauth2.requiredAuthority | quote }}
   {{- end }}
@@ -89,6 +94,7 @@ data:
   jvm.opts.composite: {{ .Values.jvm.opts.composite | quote }}
   jvm.opts.platform: {{ .Values.jvm.opts.platform | quote }}
   jvm.opts.mcp: {{ .Values.jvm.opts.mcp | quote }}
+  jvm.opts.licensemetering: {{ .Values.jvm.opts.licensemetering | quote }}
   ################################################################################
   # Others
   ################################################################################

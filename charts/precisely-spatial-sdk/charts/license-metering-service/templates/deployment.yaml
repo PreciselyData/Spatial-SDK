@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: license-metering-service
+  labels:
+    app: license-metering-service
+spec:
+  {{- if not .Values.hpaEnabled }}
+  replicas: {{ .Values.initReplicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: license-metering-service
+  template:
+    metadata:
+      labels:
+        app: license-metering-service
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/path: '/actuator/prometheus'
+        prometheus.io/port: '8081'
+        spatial.build: {{ .Values.build | default .Chart.Version | quote }}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: license-metering-service
+          {{- if .Values.global }}
+          image: "{{ include "platform.globalRegistryUrl" . }}/{{ include "platform.pipelineImageName" (dict "root" . "imageName" "license-metering-service") }}"
+          {{- else }}
+          image: "{{ .Values.registry.url }}/license-metering-service:{{ .Values.registry.tag }}"
+          {{- end }}
+          imagePullPolicy: Always
+          # Shared spatial-config (from the umbrella chart) supplies spring.mongodb.uri, as for resource-service.
+          envFrom:
+            - configMapRef:
+                name: spatial-config
+                optional: true
+            - secretRef:
+                name: spatial-config
+                optional: true
+            {{- with .Values.envFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: $(jvm.opts.licensemetering)
+            - name: usage.snapshot.start-time
+              value: {{ .Values.usage.snapshot.startTime | quote }}
+            - name: usage.store.type
+              value: {{ .Values.usage.store.type | quote }}
+            {{- range $name, $value := .Values.env }}
+            - name: {{ $name | quote }}
+              value: {{ $value | quote }}
+            {{- end }}
+          ports:
+            - containerPort: 8080
+              name: http
+              protocol: TCP
+            - containerPort: 8081
+              name: actuator
+              protocol: TCP
+          resources:
+            requests:
+              cpu: {{ .Values.requestCPU | quote }}
+              memory: {{ .Values.requestMemory | quote }}
+            limits:
+              {{- if .Values.limitCPU }}
+              cpu: {{ .Values.limitCPU | quote }}
+              {{- end }}
+              memory: {{ .Values.limitMemory | quote }}
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8081
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - "sleep 15"
+      imagePullSecrets:
+        {{- if .Values.global }}
+        - name: {{ .Values.global.registry.secrets }}
+        {{- else }}
+        - name: {{ .Values.registry.secrets }}
+        {{- end }}
+      terminationGracePeriodSeconds: 60

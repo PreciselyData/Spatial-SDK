@@ -142,7 +142,7 @@ pip install -r requirements.txt
 python upload_ecr.py --pdx-api-key [pdx-api-key] --pdx-api-secret [pdx-secret] --aws-region [aws-region]
 ``` -->
 
-There are nine docker images which will be pushed to ECR with the tag of helm chart version.
+There are ten docker images which will be pushed to ECR with the tag of helm chart version.
 1. feature-service
 2. mapping-service
 3. tiling-service
@@ -152,6 +152,7 @@ There are nine docker images which will be pushed to ECR with the tag of helm ch
 7. composite-service
 8. data-service
 9. private-sdk-mcp
+10. license-metering-service (optional: if its tar file is not in the directory, the bulk push skips it; install with `--set deployment.license-metering.enabled=false` in that case)
 
 <!-- For more details related to docker images download script, follow the instructions [here](../../../scripts/images-to-ecr-uploader/README.md) -->
 
@@ -289,6 +290,7 @@ helm install spatial-sdk ~/Spatial-SDK/charts/precisely-spatial-sdk \
  --set "global.registry.url=[aws-account-id].dkr.ecr.[aws-region].amazonaws.com" \
  --set "global.registry.tag=2.0.0" \ 
  --set "global.registry.secrets=regcred" \ 
+ --set "license-metering-service.usage.snapshot.startTime=06:00" \
   --namespace spatial-sdk   
 ```
 
@@ -307,6 +309,10 @@ This should install Precisely Spatial SDK and set up a sample dataset that can b
 | ``global.registry.secrets`` | The name of the secret holding ECR credential information. |
 
 For more information on helm values, follow [this link](../../../charts/Spatial-SDK/README.md).  
+
+#### License metering service
+
+The chart also installs `license-metering-service`, which records the daily usage of your datasets. The usage data is refreshed once a day at `license-metering-service.usage.snapshot.startTime` (`HH:mm`, UTC, default `06:00`, as in the install command above); see [Usage data refresh schedule](../../../charts/precisely-spatial-sdk/charts/license-metering-service/README.md#usage-data-refresh-schedule). To skip the service, add `--set deployment.license-metering.enabled=false`.
 
 > NOTE: In case Helm chart deployment is not possible, check [here](../../guides/helm-template.md) for Kubernetes manifest deployment. 
 

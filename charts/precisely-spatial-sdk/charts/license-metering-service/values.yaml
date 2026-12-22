@@ -1,0 +1,39 @@
+# Image registry (standalone install). Under the umbrella chart global.registry is used instead.
+registry:
+  url: "jfrog.precisely.engineering/docker-virtual/preciselydata/location-intelligence/spatial/spatial-analytics"
+  tag: "latest"
+  secrets: "regcred"
+
+initReplicaCount: 1
+maxReplicaCount: 3
+hpaEnabled: false
+
+requestCPU: "100m"
+requestMemory: "1Gi"
+limitCPU: "2"
+limitMemory: "2Gi"
+
+# Usage job settings, passed to the service as Spring properties (see the service's application.yml).
+usage:
+  snapshot:
+    # Time of day the daily usage snapshot starts, in usage.snapshot.zone (UTC unless set).
+    startTime: "06:00"
+  store:
+    # Where the service keeps its usage data: "mongodb" or "jpa" (any other value fails startup). Independent of
+    # property.repositoryFactory, which is where named resources are stored. "mongodb" needs spring.mongodb.uri and
+    # "jpa" needs spring.datasource.*. spatial-config renders spring.mongodb.uri only when a repository factory is
+    # MongoRepositoryFactory, and spring.datasource.* only when one is JpaRepositoryFactory; otherwise pass them
+    # through env or envFrom.
+    type: "mongodb"
+
+env: {}
+
+envFrom: []
+
+ingress:
+  # Used only for a standalone install; the umbrella chart uses global.ingress.host.
+  host: ""
+  # Optional NGINX proxy settings for larger requests or longer-running requests.
+  proxyBodySize: ""
+  proxyReadTimeout: ""
+  proxySendTimeout: ""

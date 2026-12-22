@@ -24,7 +24,7 @@ The image-push scripts are Bash scripts. From the repository root, run one from 
 bash scripts/aks/push-images.sh --tag latest localhost:5000 /path/to/extracted-images
 ```
 
-Bulk mode expects all nine image archives listed in the cloud quickstarts. This Docker Compose setup uses eight of them and does not run `private-sdk-mcp` or AI workflows. To push only the images used by Compose, run the script once for each available service image, using this form:
+Bulk mode expects the image archives listed in the cloud quickstarts (`license-metering-service` is optional and skipped if its archive is missing). This Docker Compose setup uses eight of them and does not run `private-sdk-mcp`, `license-metering-service` or AI workflows. To push only the images used by Compose, run the script once for each available service image, using this form:
 
 ```bash
 bash scripts/aks/push-images.sh --tag latest localhost:5000 feature-service /path/to/extracted-images
