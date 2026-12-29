@@ -40,3 +40,17 @@ helm upgrade --install keycloak keycloak-standalone -n keycloak --create-namespa
 ```
 
 Issuer URLs then use `https://<host>/auth/realms/<realm>`.
+
+### On the load balancer IP, without a hostname
+
+Leave `hostname` empty so the `/auth` ingress matches any host, and set `publicUrl` to the IP:
+
+```bash
+helm upgrade --install keycloak keycloak-standalone -n keycloak --create-namespace \
+  --set publicUrl=https://<load-balancer-ip>/auth \
+  --set proxyHeaders=xforwarded \
+  --set adminSecret=<existing-secret>
+```
+
+Browsers send no SNI for an IP, so the ingress controller must serve a certificate for the IP as its
+default (`--default-ssl-certificate`).

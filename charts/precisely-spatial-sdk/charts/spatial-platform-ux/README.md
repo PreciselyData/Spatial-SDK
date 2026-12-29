@@ -36,8 +36,8 @@ All configuration is exposed via `values.yaml`. Key parameters:
 | `requestCPU` | CPU request | `100m` |
 | `requestMemory` | Memory request | `256Mi` |
 | `limitMemory` | Memory limit | `512Mi` |
-| `ingress.host` | Ingress hostname | `""` |
-| `trustedOrigins` | Comma-separated public frontend origins; empty derives HTTPS from `global.ingress.host` or `ingress.host` | `""` |
+| `ingress.host` | Ingress hostname; empty matches any host (TLS then comes from the controller's default certificate) | `""` |
+| `trustedOrigins` | Comma-separated public frontend origins; empty uses `global.ingress.publicUrl`, else HTTPS from `global.ingress.host` or `ingress.host` | `""` |
 | `env.PLATFORM_TILING_URL` | Tiling service URL | `http://tiling-service:8080` |
 | `env.PLATFORM_MAPPING_URL` | Mapping service URL | `http://mapping-service:8080` |
 | `env.PLATFORM_FEATURE_URL` | Feature service URL | `http://feature-service:8080` |

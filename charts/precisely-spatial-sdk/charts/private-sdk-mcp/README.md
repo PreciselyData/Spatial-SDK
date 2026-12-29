@@ -9,7 +9,8 @@ The target namespace must contain `regcred-gitlab` (or the value of
 
 Set `image.tag` to the immutable tag published by the `private-sdk-mcp` GitLab
 pipeline. The chart derives the unified Spatial platform URL from
-`global.ingress.host` and sends Spatial API requests to that host.
+`global.ingress.publicUrl`, or `https://<global.ingress.host>` when it is empty,
+and sends Spatial API requests to that URL.
 
 The MCP client must send its short-lived bearer token in the `Authorization`
 header. The service forwards that header to the Spatial APIs and does not use a

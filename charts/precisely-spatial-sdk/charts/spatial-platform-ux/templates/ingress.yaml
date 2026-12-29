@@ -32,8 +32,9 @@ spec:
   {{- if .Values.global }}
   {{- $host = .Values.global.ingress.host }}
   {{- end }}
+  {{- /* Without a host, HTTPS uses the ingress controller's default certificate. */}}
   {{- with $ingress.tls }}
-  {{- if .secretName }}
+  {{- if and .secretName $host }}
   tls:
   - hosts:
     - {{ $host | quote }}
@@ -41,7 +42,8 @@ spec:
   {{- end }}
   {{- end }}
   rules:
-  - host: {{ $host | quote }}
+  - {{- if $host }} host: {{ $host | quote }}
+    {{- end }}
     http:
       paths:
       - path: {{ .Values.ingress.path | default "/spatial" }}
