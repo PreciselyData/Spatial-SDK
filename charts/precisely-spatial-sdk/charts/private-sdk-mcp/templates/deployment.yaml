@@ -35,11 +35,11 @@ spec:
                 optional: true
           env:
             - name: SPATIAL_API_BASE_URL
+              {{- $publicIngress := .Values.ingress }}
               {{- if .Values.global }}
-              value: {{ printf "https://%s" .Values.global.ingress.host | quote }}
-              {{- else }}
-              value: {{ printf "https://%s" .Values.ingress.host | quote }}
+              {{- $publicIngress = .Values.global.ingress }}
               {{- end }}
+              value: {{ default (printf "https://%s" $publicIngress.host) $publicIngress.publicUrl | quote }}
             - name: SPATIAL_API_TIMEOUT
               value: {{ .Values.spatialApi.timeout | quote }}
             - name: HOST

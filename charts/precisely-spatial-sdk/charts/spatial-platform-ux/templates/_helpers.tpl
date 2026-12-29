@@ -80,10 +80,14 @@ Resolve trusted frontend origins from an explicit value or the ingress host.
 {{- $trustedOrigins := .Values.trustedOrigins -}}
 {{- if not $trustedOrigins -}}
 {{- $trustedHost := .Values.ingress.host -}}
+{{- $publicUrl := "" -}}
 {{- if .Values.global -}}
 {{- $trustedHost = .Values.global.ingress.host -}}
+{{- $publicUrl = .Values.global.ingress.publicUrl -}}
 {{- end -}}
-{{- if $trustedHost -}}
+{{- if $publicUrl -}}
+{{- $publicUrl -}}
+{{- else if $trustedHost -}}
 {{- printf "https://%s" $trustedHost -}}
 {{- end -}}
 {{- else -}}

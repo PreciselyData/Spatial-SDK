@@ -9,3 +9,17 @@ adminPassword: ""
 hostname:
 persistent:
   pvc: ""
+# Name of an existing Secret with `username` and `password` keys for the bootstrap admin.
+# When set, adminUser and adminPassword are ignored.
+adminSecret: ""
+# Public Keycloak URL including scheme and /auth, e.g. https://<host>/auth.
+# Overrides hostname for KC_HOSTNAME; use it when Keycloak sits behind an HTTPS ingress.
+publicUrl: ""
+# Forwarded headers to trust from the ingress (xforwarded or forwarded). Empty keeps the previous behaviour.
+proxyHeaders: ""
+ingress:
+  enabled: true
+  className: nginx
+  tls:
+    # Existing kubernetes.io/tls Secret in the release namespace that covers hostname.
+    secretName: ""

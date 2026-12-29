@@ -6,6 +6,11 @@ metadata:
     app: keycloak
 spec:
   replicas: 1
+  {{- if .Values.persistent.pvc }}
+  # A ReadWriteOnce data volume cannot be attached to two pods during a rolling update.
+  strategy:
+    type: Recreate
+  {{- end }}
   selector:
     matchLabels:
       app: keycloak
@@ -21,23 +26,40 @@ spec:
           imagePullPolicy: Always
           command: ["/opt/keycloak/bin/kc.sh", "start-dev"]
           env:
+            {{- if .Values.adminSecret }}
+            - name: KC_BOOTSTRAP_ADMIN_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.adminSecret | quote }}
+                  key: username
+            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.adminSecret | quote }}
+                  key: password
+            {{- else }}
             - name: KEYCLOAK_ADMIN
               value: {{ .Values.adminUser | quote }}
             - name: KEYCLOAK_ADMIN_PASSWORD
               value: {{ .Values.adminPassword | quote }}
-            {{- if .Values.hostname }}
+            {{- end }}
+            {{- if or .Values.publicUrl .Values.hostname }}
             - name: KC_HOSTNAME
-              value: {{ .Values.hostname | quote }}
+              value: {{ default .Values.hostname .Values.publicUrl | quote }}
+            {{- if .Values.proxyHeaders }}
+            - name: KC_PROXY_HEADERS
+              value: {{ .Values.proxyHeaders | quote }}
+            {{- end }}
             {{- else }}
             - name: KC_HOSTNAME_STRICT
               value: "false"
             - name: KC_PROXY_HEADERS
-              value: xforwarded
+              value: {{ default "xforwarded" .Values.proxyHeaders | quote }}
             - name: KC_HTTP_ENABLED
               value: "true"
             - name: KC_HOSTNAME_STRICT_HTTPS
               value: "false"
-            {{ end }}
+            {{- end }}
             - name: KC_HTTP_RELATIVE_PATH
               value: "/auth"
           ports:
@@ -82,13 +104,20 @@ spec:
   selector:
     app: keycloak
  
+{{- if .Values.ingress.enabled }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: keycloak-ingress
 spec:
-  ingressClassName: nginx
+  ingressClassName: {{ .Values.ingress.className | default "nginx" | quote }}
+  {{- if and .Values.hostname .Values.ingress.tls.secretName }}
+  tls:
+  - hosts:
+    - {{ .Values.hostname | quote }}
+    secretName: {{ .Values.ingress.tls.secretName | quote }}
+  {{- end }}
   rules:
   - http:
       paths:
@@ -102,3 +131,4 @@ spec:
   {{- if .Values.hostname }}
     host: {{ .Values.hostname | quote }}
   {{ end }}
+{{- end }}

@@ -92,11 +92,11 @@ data:
   ################################################################################
   # Others
   ################################################################################
+  {{- $publicIngress := .Values.ingress }}
   {{- if .Values.global }}
-  swagger.server.url: {{ printf "https://%s" .Values.global.ingress.host | quote }}
-  {{- else }}
-  swagger.server.url: {{ printf "https://%s" .Values.ingress.host | quote }}
+  {{- $publicIngress = .Values.global.ingress }}
   {{- end }}
+  swagger.server.url: {{ default (printf "https://%s" $publicIngress.host) $publicIngress.publicUrl | quote }}
   server.tomcat.relaxed-query-chars: "[,],{,}"
   {{- if or (eq .Values.property.repositoryFactory "com.precisely.swp.repository.mongodb.MongoRepositoryFactory") (eq .Values.property.repositoryFactoryNamedResource "com.precisely.swp.repository.mongodb.MongoRepositoryFactory") }}
   spring.data.mongodb.auto-index-creation: "true"

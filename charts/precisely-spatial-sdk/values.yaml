@@ -13,8 +13,13 @@ global:
   ingress:
     # A specific host should be specified for ingress when deploying into a namespace other than default.
     #   Host should include full domain name, IP address is not valid.
+    #   Leave it empty to match requests on any host, e.g. the load balancer IP.
     #
     host: ""
+    # Public origin (scheme and host, no path) for URLs the services hand out: Swagger server URL,
+    # the MCP server's Spatial API base URL and the UI's trusted origins. Empty uses https://<host>.
+    # Set it when host is empty, e.g. https://<load-balancer-ip>.
+    publicUrl: ""
     ingressClassName: "nginx"
   cors:
     enabled: false
