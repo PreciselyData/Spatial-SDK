@@ -26,6 +26,10 @@ ingress:
   # nginx proxy timeouts in seconds.
   proxyReadTimeout: "300"
   proxySendTimeout: "120"
+  # Optional TLS. Set secretName to an existing kubernetes.io/tls Secret for the ingress host.
+  # Browser sign-in needs HTTPS: the UI uses Web Locks, which browsers only expose in secure contexts.
+  tls:
+    secretName: ""
 
 # Comma-separated public frontend origins. Empty derives the HTTPS origin from ingress.host.
 trustedOrigins: ""
