@@ -15,6 +15,8 @@ limitMemory: "1Gi"
 
 spatialApi:
   timeout: "60"
+  # When no ingress host is set, empty uses http://ingress-nginx-controller.ingress-nginx.svc.
+  inClusterBaseUrl: ""
 
 ingress:
   host: ""

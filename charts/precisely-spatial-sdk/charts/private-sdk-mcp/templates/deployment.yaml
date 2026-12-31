@@ -35,10 +35,10 @@ spec:
                 optional: true
           env:
             - name: SPATIAL_API_BASE_URL
-              {{- if .Values.global }}
-              value: {{ printf "https://%s" .Values.global.ingress.host | quote }}
+              {{- with include "private-sdk-mcp.ingressHost" . }}
+              value: {{ printf "https://%s" . | quote }}
               {{- else }}
-              value: {{ printf "https://%s" .Values.ingress.host | quote }}
+              value: {{ .Values.spatialApi.inClusterBaseUrl | default "http://ingress-nginx-controller.ingress-nginx.svc" | quote }}
               {{- end }}
             - name: SPATIAL_API_TIMEOUT
               value: {{ .Values.spatialApi.timeout | quote }}
