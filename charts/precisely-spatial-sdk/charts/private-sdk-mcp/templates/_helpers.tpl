@@ -5,6 +5,14 @@ Resolve the global registry URL for the private-sdk-mcp image path.
 {{- regexReplaceAll "/spatial-(web-framework|analytics)$" .Values.global.registry.url "/spatial-analytics/poc" -}}
 {{- end }}
 
+{{- define "private-sdk-mcp.ingressHost" -}}
+{{- $ingress := .Values.ingress -}}
+{{- if .Values.global -}}
+{{- $ingress = .Values.global.ingress -}}
+{{- end -}}
+{{- get ($ingress | default dict) "host" | default "" -}}
+{{- end }}
+
 {{/*
 Resolve a component's pipeline image name (without the registry URL prefix).
 If the tag is not "latest" and the last path segment of the global registry URL

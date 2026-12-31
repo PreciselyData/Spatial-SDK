@@ -294,13 +294,24 @@ helm install spatial-sdk ~/Spatial-SDK/charts/precisely-spatial-sdk \
 
 This should install Precisely Spatial SDK and set up a sample dataset that can be used to play around with the product.
 
+For an IP-only deployment, leave `global.ingress.host` empty rather than
+setting it to the ingress IP. The ingress controller installed above uses a
+different Service name from the MCP chart default. If you installed it in the
+`default` namespace, pass this option to `helm install` or `helm upgrade`:
+
+```shell
+--set-string private-sdk-mcp.spatialApi.inClusterBaseUrl=http://nginx-ingress-ingress-nginx-controller.default.svc
+```
+
+Replace `default` with the ingress controller's namespace if it differs.
+
 > Also, for more information, refer to the comments in [values.yaml](../../../charts/Spatial-SDK/values.yaml)
 
 #### Mandatory Parameters
 
 | Parameter | Description |
 | --- | --- |
-| ``global.ingress.host`` | The Host name of Ingress e.g. http://aab329b2d767544.us-east-1.elb.amazonaws.com |
+| ``global.ingress.host`` | The ingress hostname, without a scheme. Leave empty for IP-only deployments. |
 | ``repository.mongodb.url`` | The Mongo DB connection URI e.g. mongodb+srv://<username>:<password>@mongo-svc.mongo.svc.cluster.local/spatial-repository?authSource=admin&ssl=false |
 | ``global.registry.url`` | The ECR repository for Precisely Spatial SDK docker image e.g. account_id.dkr.ecr.us-east-1.amazonaws.com |
 | ``global.registry.tag`` | The docker image tag value e.g. 2.0.0 or latest. |

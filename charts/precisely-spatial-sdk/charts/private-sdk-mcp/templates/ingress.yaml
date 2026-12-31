@@ -20,16 +20,12 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
 spec:
   {{- if .Values.global }}
-  ingressClassName: {{ .Values.global.ingress.ingressClassName | quote }}
+  ingressClassName: {{ get (.Values.global.ingress | default dict) "ingressClassName" | quote }}
   {{- else }}
   ingressClassName: "nginx"
   {{- end }}
   rules:
-  {{- if .Values.global }}
-    - host: {{ .Values.global.ingress.host | quote }}
-  {{- else }}
-    - host: {{ .Values.ingress.host | quote }}
-  {{- end }}
+    - host: {{ include "private-sdk-mcp.ingressHost" . | quote }}
       http:
         paths:
           - path: /mcp
